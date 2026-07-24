@@ -31,14 +31,23 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^1.2.0
-
+  get_it: ^7.7.0
+  connectivity_plus: ^7.1.0
+  rxdart: ^0.28.0
+  fl_chart: ^0.69.0
+  intl: ^0.20.2
+  easy_localization: ^3.0.7
+  package_info_plus: ^8.0.0
+  flutter_svg: ^2.0.10
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.13.1
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -46,6 +55,15 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF" # Arka plan renginiz (Örn: #000000 veya kendi HEX kodunuz)
+  adaptive_icon_foreground: "assets/icon/app_icon.png" # Şeffaf ve büyük logonuz
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -56,6 +74,8 @@ flutter:
   assets:
     - assets/images/aquabackground.jpg
     - assets/images/loginbackground.jpg
+    - assets/translations/
+    - assets/flags/
 
 
 
