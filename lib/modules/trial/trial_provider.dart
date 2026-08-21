@@ -8,15 +8,11 @@ import 'trial_models.dart';
 import '../../modules/login/login_response_model.dart';
 import 'package:easy_localization/easy_localization.dart';
 
-
-
 class TrialProvider {
   final trialService = getIt<TrialService>();
   final connectivityService = getIt<ConnectivityService>();
 
-  final selectedCurrencyId$ = BehaviorSubject<int?>.seeded(
-    loginResponse?.tenancy?.defaultcurrencyid ?? 142,
-  );
+  final selectedCurrencyId$ = BehaviorSubject<int?>.seeded(null);
   final isLoading$ = BehaviorSubject<bool>.seeded(false);
   final error$ = BehaviorSubject<String?>.seeded(null);
   final startDate$ = BehaviorSubject<DateTime>.seeded(DateTime.now());
@@ -25,8 +21,8 @@ class TrialProvider {
 
   StreamSubscription<bool>? _connectionSub;
 
-  // Servisin verisini dışarı aç (sayfa bunu dinleyecek)
-  Stream<Map<int, List<TrialBalanceModel>>> get trialData$ => trialService.trialData$;
+  Stream<Map<int, List<TrialBalanceModel>>> get trialData$ =>
+      trialService.trialData$;
 
   DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -45,8 +41,6 @@ class TrialProvider {
         formatDate(endDate$.value),
         currencyId: selectedCurrencyId$.value,
       );
-
-
     } on TimeoutException catch (_) {
       error$.add('Request timed out'.tr());
     } catch (e) {
@@ -58,7 +52,7 @@ class TrialProvider {
 
   void setCurrency(int? id) {
     selectedCurrencyId$.add(id);
-    loadTrial();   // seçince hemen yükle
+    loadTrial(); // seçince hemen yükle
   }
 
   void selectPreset(int days) {
@@ -69,7 +63,9 @@ class TrialProvider {
 
   void setStartDate(DateTime date) {
     if (_dateOnly(date).isAfter(_dateOnly(endDate$.value))) {
-      warning$.add('Start date cannot be after end date, end date updated'.tr());
+      warning$.add(
+        'Start date cannot be after end date, end date updated'.tr(),
+      );
       endDate$.add(date);
     }
     startDate$.add(date);
@@ -77,12 +73,15 @@ class TrialProvider {
 
   void setEndDate(DateTime date) {
     if (_dateOnly(date).isBefore(_dateOnly(startDate$.value))) {
-      warning$.add('End date cannot be before start date, start date updated'.tr());      startDate$.add(date);
+      warning$.add(
+        'End date cannot be before start date, start date updated'.tr(),
+      );
+      startDate$.add(date);
     }
     endDate$.add(date);
   }
 
-  /// Map'ten sıralı TrialGroup listesi üret (sayfa için)
+  /// Map'ten sıralı TrialGroup listesi üret
   List<TrialGroup> buildGroups(Map<int, List<TrialBalanceModel>> map) {
     final result = map.entries.map((entry) {
       return TrialGroup(
@@ -94,7 +93,7 @@ class TrialProvider {
       );
     }).toList();
 
-    result.sort((a, b) => a.id.compareTo(b.id));   // 1, 2, 3
+    result.sort((a, b) => a.id.compareTo(b.id)); // 1, 2, 3
     return result;
   }
 

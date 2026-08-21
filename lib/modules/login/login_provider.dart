@@ -4,7 +4,6 @@ import '../../service_locator.dart';
 import 'login_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 
-/// Represents the complete state for authentication
 class LoginState {
   final bool isLoading;
   final String? idError;
@@ -22,7 +21,6 @@ class LoginState {
     this.isSuccess = false,
   });
 
-  /// Create a copy of current state with updated fields
   LoginState copyWith({
     bool? isLoading,
     String? idError,
@@ -50,7 +48,6 @@ class LoginProvider {
 
   LoginState get _state => state$.value;
 
-  /// One-shot event for page navigation on login success
   final loginSuccess$ = PublishSubject<void>();
 
   Future<void> login(String id, String username, String password) async {
@@ -91,7 +88,6 @@ class LoginProvider {
     state$.add(_state.copyWith(isLoading: true));
 
     try {
-      // Step 1: Fetch tenant API address from master endpoint
       final masterOk = await loginService.masterLogin(id);
       if (!masterOk) {
         state$.add(
@@ -104,7 +100,6 @@ class LoginProvider {
         return;
       }
 
-      // Step 2: Main authentication request
       final success = await loginService.login(id, username, password);
       if (success) {
         state$.add(

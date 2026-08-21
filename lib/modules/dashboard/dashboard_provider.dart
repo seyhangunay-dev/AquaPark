@@ -51,7 +51,7 @@ class DashboardProvider {
     startDate$.add(DateTime.now().subtract(Duration(days: days)));
     loadDashboard();
   }
-
+   // bunlara gerek kalmadı önceden kullanıyorduk
   void setStartDate(DateTime date) {
     if (_dateOnly(date).isAfter(_dateOnly(endDate$.value))) {
       warning$.add('Start date cannot be after end date, end date updated'.tr());

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../login/login_page.dart';
-import '../login/login_response_model.dart'; // Global loginResponse değişkeni için
+import '../login/login_response_model.dart';
 import '../dashboard/dashboard_page.dart';
 import '../trial/trial_page.dart';
 import '../../core/widgets/connection_banner.dart';
@@ -44,7 +44,6 @@ class HomePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // KULLANICI KARTI
                 // KULLANICI KARTI
                 Container(
                   width: double.infinity,
@@ -262,7 +261,6 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  /// "Seyhan Günay" → "SG"
   String _initials(String? name) {
     if (name == null || name.trim().isEmpty) return '?';
     final parts = name.trim().split(RegExp(r'\s+'));

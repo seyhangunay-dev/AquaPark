@@ -8,9 +8,9 @@ class TrialBalanceModel {
   final String? productGroup;
   final int? pax;
   final String? currency;
-  final double? cTotal;        // Dövizli Tutar
-  final double? mcTotalNet;    // Net Tutar
-  final double? mcTotal;       // Toplam Tutar
+  final double? cTotal; // Dövizli Tutar
+  final double? mcTotalNet; // Net Tutar
+  final double? mcTotal; // Toplam Tutar
 
   TrialBalanceModel({
     this.trialGroupId,
@@ -45,7 +45,8 @@ class TrialBalanceModel {
   }
 
   /// Kart başlığı için yedekleme zinciri
-  String get title => item ?? itemGroup ?? departmentName ?? '(Blanks)';}
+  String get title => item ?? itemGroup ?? departmentName ?? '(Blanks)';
+}
 
 class TrialGroup {
   final int id;
@@ -67,12 +68,14 @@ class TrialData {
 
   factory TrialData.fromJson(List<dynamic> json) {
     final list = (json.isNotEmpty ? json[0] : []) as List;
-    return TrialData(rows: list.map((e) => TrialBalanceModel.fromJson(e)).toList());
+    return TrialData(
+      rows: list.map((e) => TrialBalanceModel.fromJson(e)).toList(),
+    );
   }
 }
 
 class CurrencyOption {
-  final int? id;        // null = seçim yok (hepsi)
+  final int? id; 
   final String name;
 
   const CurrencyOption({required this.id, required this.name});
@@ -83,4 +86,3 @@ const currencyOptions = [
   CurrencyOption(id: 149, name: 'USD'),
   CurrencyOption(id: 44, name: 'EUR'),
 ];
-

@@ -25,6 +25,7 @@ class _DashboardPageState extends State<DashboardPage> {
     super.initState();
     _provider.initialize();
 
+    //hata mesajları dinleme
     _errorSub = _provider.error$.listen((message) {
       if (mounted && message != null) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -37,6 +38,7 @@ class _DashboardPageState extends State<DashboardPage> {
       }
     });
 
+    //uyarı mesajları dinleme
     _warningSub = _provider.warning$.listen((message) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -57,7 +59,6 @@ class _DashboardPageState extends State<DashboardPage> {
     super.dispose();
   }
 
-  // --- YENİ: DateRangePicker Metodu ---
   Future<void> _pickDateRange() async {
     final initialRange = DateTimeRange(
       start: _provider.startDate$.value,
@@ -72,7 +73,7 @@ class _DashboardPageState extends State<DashboardPage> {
       helpText: 'Date Range'.tr(),
       cancelText: 'Cancel'.tr(),
       confirmText: 'Apply'.tr(),
-        builder: (context, child) {
+      builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: Theme.of(context).colorScheme.copyWith(
@@ -100,10 +101,7 @@ class _DashboardPageState extends State<DashboardPage> {
         decoration: BoxDecoration(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: Colors.grey.shade300,
-            width: 1,
-          ),
+          border: Border.all(color: Colors.grey.shade300, width: 1),
         ),
         child: Center(
           child: Text(
@@ -118,7 +116,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
     );
   }
-  // --- YENİ: Tek Parça Tarih Aralığı Kutusu ---
+
   Widget _dateRangeBox() {
     return StreamBuilder<DateTime>(
       stream: _provider.startDate$,
@@ -133,7 +131,10 @@ class _DashboardPageState extends State<DashboardPage> {
               onTap: _pickDateRange,
               borderRadius: BorderRadius.circular(12),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.grey.shade50,
                   border: Border.all(color: Colors.grey.shade300),
@@ -147,22 +148,31 @@ class _DashboardPageState extends State<DashboardPage> {
                         color: Colors.blue.shade50,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(Icons.date_range,
-                          size: 20, color: Colors.blue.shade700),
+                      child: Icon(
+                        Icons.date_range,
+                        size: 20,
+                        color: Colors.blue.shade700,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Date Range'.tr(),
-                              style: TextStyle(
-                                  fontSize: 10, color: Colors.grey.shade600)),
+                          Text(
+                            'Date Range'.tr(),
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
                           const SizedBox(height: 2),
                           Text(
                             '${_provider.formatDate(start)} - ${_provider.formatDate(end)}',
                             style: const TextStyle(
-                                fontSize: 12, fontWeight: FontWeight.bold),
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ],
@@ -178,7 +188,6 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  // --- YENİ: Canlı Göze Çarpan Ara Butonu ---
   Widget _searchButton() {
     return Container(
       height: 48,
@@ -208,7 +217,7 @@ class _DashboardPageState extends State<DashboardPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
         ),
         icon: const Icon(Icons.search, size: 20, color: Colors.white),
-        label:  Text(
+        label: Text(
           'Search'.tr(),
           style: TextStyle(
             fontSize: 14,
@@ -229,10 +238,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FC),
-      appBar: AppBar(
-        title: Text('Pos Park Dashboard'.tr()),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text('Pos Park Dashboard'.tr()), centerTitle: true),
       body: ConnectionBanner(
         child: Stack(
           fit: StackFit.expand,
@@ -285,10 +291,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Text(
               'Try selecting a different date range'.tr(),
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade400,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
             ),
           ],
         ),
@@ -310,18 +313,16 @@ class _DashboardPageState extends State<DashboardPage> {
               padding: const EdgeInsets.all(12),
               child: Column(
                 children: [
-                  // --- Tarih Seçici ve Ara Butonu Satırı ---
+                  // Tarih Seçici ve Ara Butonu Satırı
                   Row(
                     children: [
-                      Expanded(
-                        child: _dateRangeBox(),
-                      ),
+                      Expanded(child: _dateRangeBox()),
                       const SizedBox(width: 8),
                       _searchButton(),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  // --- Preset Butonları ---
+                  // Preset Butonları
                   Row(
                     children: [
                       Expanded(child: _presetButton('Today'.tr(), 0)),

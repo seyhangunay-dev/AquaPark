@@ -12,7 +12,6 @@ class KpiCard extends StatelessWidget {
     required this.value,
     required this.label,
     required this.iconColor,
-
   });
 
   @override
@@ -32,18 +31,35 @@ class KpiCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                padding: const EdgeInsets.all(6),                    // ikon ile kutu kenarı arası boşluk
+                padding: const EdgeInsets.all(
+                  6,
+                ), // ikon ile kutu kenarı arası boşluk
                 decoration: BoxDecoration(
-                  color: iconColor.withOpacity(0.15),                // zemin: ikon renginin SOLUK hali
-                  borderRadius: BorderRadius.circular(8),            // yuvarlak köşeli kutu
+                  color: iconColor.withOpacity(0.15),
+                  borderRadius: BorderRadius.circular(
+                    8,
+                  ), // yuvarlak köşeli kutu
                 ),
-                child: Icon(icon, size: 18, color: iconColor),       // ikonun kendisi TAM renk
+                child: Icon(
+                  icon,
+                  size: 18,
+                  color: iconColor,
+                ), // ikonun kendisi TAM renk
               ),
-              Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(label, style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+          Text(
+            label,
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+          ),
         ],
       ),
     );

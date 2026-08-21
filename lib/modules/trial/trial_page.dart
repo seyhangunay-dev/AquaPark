@@ -6,7 +6,6 @@ import 'trial_provider.dart';
 import '../../core/widgets/connection_banner.dart';
 import 'package:easy_localization/easy_localization.dart';
 
-
 class TrialPage extends StatefulWidget {
   const TrialPage({super.key});
 
@@ -17,8 +16,6 @@ class TrialPage extends StatefulWidget {
 class _TrialPageState extends State<TrialPage> {
   late final TrialProvider _provider = getIt<TrialProvider>();
   StreamSubscription<String>? _warningSub;
-
-
 
   @override
   void initState() {
@@ -44,7 +41,7 @@ class _TrialPageState extends State<TrialPage> {
     super.dispose();
   }
 
-  // --- DateRangePicker Metodu ---
+  // DateRangePicker Metodu
   Future<void> _pickDateRange() async {
     final initialRange = DateTimeRange(
       start: _provider.startDate$.value,
@@ -78,7 +75,6 @@ class _TrialPageState extends State<TrialPage> {
     }
   }
 
-
   Widget _presetButton(String label, int days) {
     return InkWell(
       onTap: () => _provider.selectPreset(days),
@@ -88,10 +84,7 @@ class _TrialPageState extends State<TrialPage> {
         decoration: BoxDecoration(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: Colors.grey.shade300,
-            width: 1,
-          ),
+          border: Border.all(color: Colors.grey.shade300, width: 1),
         ),
         child: Center(
           child: Text(
@@ -107,7 +100,7 @@ class _TrialPageState extends State<TrialPage> {
     );
   }
 
-  // --- Nötr Tarih Aralığı Kutusu ---
+  // Tarih Aralığı Kutusu
   Widget _dateRangeBox() {
     return StreamBuilder<DateTime>(
       stream: _provider.startDate$,
@@ -122,7 +115,10 @@ class _TrialPageState extends State<TrialPage> {
               onTap: _pickDateRange,
               borderRadius: BorderRadius.circular(12),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   border: Border.all(color: Colors.grey.shade300),
@@ -130,24 +126,32 @@ class _TrialPageState extends State<TrialPage> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.calendar_today_outlined,
-                        size: 20, color: Colors.grey.shade700),
+                    Icon(
+                      Icons.calendar_today_outlined,
+                      size: 20,
+                      color: Colors.grey.shade700,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Date Range'.tr(),
-                              style: TextStyle(
-                                  fontSize: 10, color: Colors.grey.shade500)),
+                          Text(
+                            'Date Range'.tr(),
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey.shade500,
+                            ),
+                          ),
                           const SizedBox(height: 2),
                           Text(
                             '${_provider.formatDate(start)} - ${_provider.formatDate(end)}',
                             style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF1E293B)),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF1E293B),
+                            ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ],
@@ -163,7 +167,7 @@ class _TrialPageState extends State<TrialPage> {
     );
   }
 
-  // --- Canlı Ara Butonu ---
+  // Ara Butonu
   Widget _searchButton() {
     return Container(
       height: 48,
@@ -205,7 +209,7 @@ class _TrialPageState extends State<TrialPage> {
     );
   }
 
-  // --- YENİ: Döviz Seçim Kutusu ---
+  // Döviz Seçim Kutusu
   Widget _currencyDropdown() {
     return StreamBuilder<int?>(
       stream: _provider.selectedCurrencyId$,
@@ -224,8 +228,12 @@ class _TrialPageState extends State<TrialPage> {
           child: DropdownButtonHideUnderline(
             child: DropdownButton<int?>(
               value: selected,
-              icon: Icon(Icons.keyboard_arrow_down_rounded,
-                  size: 18, color: Colors.grey.shade700),
+              hint: const Text(''),
+              icon: Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 18,
+                color: Colors.grey.shade700,
+              ),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -246,14 +254,12 @@ class _TrialPageState extends State<TrialPage> {
       },
     );
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FC),
-      appBar: AppBar(
-        title: Text('Park Trial Balance'.tr()),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text('Park Trial Balance'.tr()), centerTitle: true),
       body: ConnectionBanner(
         child: Stack(
           fit: StackFit.expand,
@@ -290,17 +296,14 @@ class _TrialPageState extends State<TrialPage> {
           padding: const EdgeInsets.all(12),
           child: Column(
             children: [
-              // --- TEK SATIR: Tarih Aralığı + Döviz Dropdown + Ara Butonu ---
+              // Tarih Aralığı + Döviz Dropdown + Ara Butonu
               Row(
                 children: [
-                  // 1. Tarih Aralığı (En çok yeri bu alır)
-                  Expanded(
-                    flex: 5,
-                    child: _dateRangeBox(),
-                  ),
+                  // 1. Tarih Aralığı
+                  Expanded(flex: 5, child: _dateRangeBox()),
                   const SizedBox(width: 6),
 
-                  // 2. Döviz Seçici (Sıkıştırılmış alan)
+                  // 2. Döviz Seçici
                   _currencyDropdown(),
                   const SizedBox(width: 6),
 
@@ -310,7 +313,7 @@ class _TrialPageState extends State<TrialPage> {
               ),
               const SizedBox(height: 10),
 
-              // --- PRESET BUTONLARI ---
+              // PRESET BUTONLARI
               Row(
                 children: [
                   Expanded(child: _presetButton('Today'.tr(), 0)),
@@ -368,10 +371,7 @@ class _TrialPageState extends State<TrialPage> {
                 Text(
                   'Try selecting a different date range'.tr(),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey.shade400,
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
                 ),
               ],
             ),
@@ -533,7 +533,7 @@ class _TrialPageState extends State<TrialPage> {
             runSpacing: 6,
             children: [
               if (row.productGroup != null && row.productGroup!.isNotEmpty)
-                _chip(row.productGroup!, const Color(0xFF059669)),   // ← yeni, yeşil
+                _chip(row.productGroup!, const Color(0xFF059669)),
               if (row.currency != null && row.currency!.isNotEmpty)
                 _chip(row.currency!, const Color(0xFF0891B2)),
               if (row.deptType != null &&
@@ -544,9 +544,10 @@ class _TrialPageState extends State<TrialPage> {
                 _chip(
                   '{} people'.tr(
                     args: [
-                      NumberFormat('#,##0', context.locale.toString()).format(
-                        row.pax,
-                      ),
+                      NumberFormat(
+                        '#,##0',
+                        context.locale.toString(),
+                      ).format(row.pax),
                     ],
                   ),
                   const Color(0xFF64748B),
@@ -560,12 +561,8 @@ class _TrialPageState extends State<TrialPage> {
 
           Row(
             children: [
-              Expanded(
-                child: _miniStat('Foreign'.tr(), row.cTotal ?? 0),
-              ),
-              Expanded(
-                child: _miniStat('Net'.tr(), row.mcTotalNet ?? 0),
-              ),
+              Expanded(child: _miniStat('Foreign'.tr(), row.cTotal ?? 0)),
+              Expanded(child: _miniStat('Net'.tr(), row.mcTotalNet ?? 0)),
             ],
           ),
         ],
